@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Gift For You 🎁</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Kanit:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            color: white;
+            position: relative;
+            /* เพื่อให้ footer อ้างอิงได้ */
+        }
+
+        /* --- 1. Background: Dark Red & Pink Theme --- */
+        .bg-love {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(-45deg, #4a0010, #880d1e, #c9184a, #ff4d6d);
+            background-size: 300% 300%;
+            animation: gradientMove 12s ease infinite;
+            z-index: -2;
+        }
+
+        .bg-love::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            backdrop-filter: blur(30px);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* --- 2. Floating Hearts --- */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .heart-bg {
+            position: absolute;
+            bottom: -150px;
+            color: rgba(255, 255, 255, 0.15);
+            animation: floatUp linear infinite;
+            filter: blur(2px);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.4;
+            }
+
+            80% {
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* --- 3. Content Styling --- */
+        .content-box {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            animation: zoomIn 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Image Animation */
+        .gift-img {
+            width: 280px;
+            max-width: 80vw;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.4));
+            animation: floatGift 3.5s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gift-img:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes floatGift {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Typography */
+        h1 {
+            font-size: clamp(36px, 6vw, 60px);
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #fff, #ffccd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 18px;
+            color: #ffccd5;
+            margin-bottom: 40px;
+            font-family: 'Mali', cursive;
+        }
+
+        /* Button */
+        .btn-love {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            padding: 15px 40px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(180, 0, 50, 0.4);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-love:hover {
+            background: white;
+            color: #880d1e;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.6);
+        }
+
+        /* --- 4. Creator Credit (Footer) --- */
+        .credit {
+            position: fixed;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            /* สีจางๆ */
+            font-family: 'Kanit', sans-serif;
+            z-index: 5;
+            letter-spacing: 1px;
+            pointer-events: none;
+            /* กดทะลุได้ */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-love"></div>
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="content-box">
+        <img src="image/box.png" class="gift-img" onclick="goNext(event)" alt="Gift Box">
+
+        <h1>ของขวัญสำหรับเธอ 🌹</h1>
+        <p>คนเก่งของเค้า... ลองเปิดดูสิว่ามีอะไร?</p>
+
+        <button class="btn-love" onclick="goNext(event)">
+            เปิดกล่องของขวัญ <i class="fa-solid fa-heart"></i>
+        </button>
+    </div>
+
+    <div class="credit">Created by Songkran Panklin © 2024</div>
+
+    <script>
+        // --- 1. สร้างหัวใจลอย ---
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartCount = 12;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerHTML = '❤';
+
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 40 + 40) + 'px';
+                heart.style.animationDuration = (Math.random() * 5 + 12) + 's';
+                heart.style.animationDelay = (Math.random() * 10) + 's';
+
+                container.appendChild(heart);
+            }
+        }
+        createFloatingHearts();
+
+        // --- 2. ฟังก์ชันไปหน้าถัดไป ---
+        function goNext(e) {
+            confetti({
+                particleCount: 150, spread: 100, origin: { y: 0.6 },
+                colors: ['#ffffff', '#ff4d6d', '#880d1e']
+            });
+
+            const btn = document.querySelector('.btn-love');
+            if (btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังเปิด...';
+
+            setTimeout(() => {
+                document.body.style.transition = "opacity 0.8s";
+                document.body.style.opacity = "0";
+                setTimeout(() => {
+                    window.location.href = "lock.html";
+                }, 800);
+            }, 1000);
+        }
+    </script>
+
+</body>
+
+</html>

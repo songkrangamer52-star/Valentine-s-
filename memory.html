@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory For You 💖</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sarabun:wght@300;400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff8fab;
+            --bg-gradient: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffecd2, #fcb69f, #ff758f);
+            --card-bg: rgba(255, 255, 255, 0.6);
+            --glass: rgba(255, 255, 255, 0.25);
+            --shadow: 0 8px 32px 0 rgba(255, 77, 109, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Mali', cursive;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* พื้นหลังเคลื่อนไหว */
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* --- ปุ่มกลับหน้าหลัก (Back Button) --- */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            /* อยู่บนสุด */
+            text-decoration: none;
+
+            /* Glassmorphism Design */
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50px;
+
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            color: #fff;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .back-btn svg {
+            fill: white;
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4);
+            color: var(--primary);
+        }
+
+        .back-btn:hover svg {
+            fill: var(--primary);
+            transform: translateX(-3px);
+        }
+
+        /* --- Floating Hearts Background --- */
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart-bg {
+            position: absolute;
+            bottom: -100px;
+            color: rgba(255, 255, 255, 0.4);
+            animation: floatUp linear infinite;
+            filter: blur(2px);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.6;
+            }
+
+            80% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* --- Main Content --- */
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        /* --- 3D Title --- */
+        .title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow:
+                2px 2px 0px var(--secondary),
+                4px 4px 0px var(--primary),
+                6px 6px 10px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+            cursor: default;
+        }
+
+        .title:hover {
+            transform: scale(1.05) rotate(-2deg);
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+        }
+
+        /* --- Progress Bar (Love Meter) --- */
+        .progress-container {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(5px);
+            border-radius: 50px;
+            padding: 5px;
+            margin: 0 auto 30px;
+            width: 80%;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 20px;
+            width: 0%;
+            background: linear-gradient(90deg, #ff758c, #ff7eb3);
+            border-radius: 50px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* เอฟเฟกต์แสงวิ่งในหลอด */
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(45deg,
+                    rgba(255, 255, 255, .15) 25%,
+                    transparent 25%,
+                    transparent 50%,
+                    rgba(255, 255, 255, .15) 50%,
+                    rgba(255, 255, 255, .15) 75%,
+                    transparent 75%,
+                    transparent);
+            background-size: 20px 20px;
+            animation: moveStripes 1s linear infinite;
+        }
+
+        @keyframes moveStripes {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 40px 0;
+            }
+        }
+
+        /* --- Grid & Cards --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            /* 5 คอลัมน์สำหรับ 10 ใบ */
+            gap: 15px;
+            perspective: 1000px;
+            padding: 10px;
+        }
+
+        .card {
+            aspect-ratio: 3/4;
+            /* สัดส่วนการ์ดแนวตั้ง */
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            /* ลอยขึ้นนิดนึงตอนชี้ */
+        }
+
+        .card.open {
+            transform: rotateY(180deg);
+        }
+
+        .card.matched {
+            animation: pulseMatch 0.5s ease-in-out;
+            cursor: default;
+        }
+
+        @keyframes pulseMatch {
+            0% {
+                transform: rotateY(180deg) scale(1);
+            }
+
+            50% {
+                transform: rotateY(180deg) scale(1.15);
+                box-shadow: 0 0 20px #fff;
+            }
+
+            100% {
+                transform: rotateY(180deg) scale(1);
+            }
+        }
+
+        .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+        }
+
+        /* หน้าการ์ด (ยังไม่เปิด) */
+        .front {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            transform: rotateY(0deg);
+        }
+
+        .front svg {
+            filter: drop-shadow(0 2px 4px rgba(255, 77, 109, 0.4));
+            animation: heartbeat 2s infinite;
+        }
+
+        /* หลังการ์ด (เปิดแล้ว) */
+        .back {
+            background: white;
+            transform: rotateY(180deg);
+        }
+
+        .back img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* --- Modal --- */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .popup {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 3px solid white;
+            max-width: 90%;
+            width: 350px;
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .popup h2 {
+            color: var(--primary);
+            margin: 10px 0;
+            font-size: 24px;
+        }
+
+        .popup p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .big-heart {
+            font-size: 60px;
+            margin-bottom: 10px;
+            animation: beat 0.8s infinite;
+        }
+
+        @keyframes beat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .btn-close {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-family: 'Mali';
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-close:hover {
+            background: #ff2a55;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.6);
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 500px) {
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            /* ปรับปุ่มกลับหน้าหลักให้เล็กลงในมือถือ */
+            .back-btn {
+                padding: 8px 15px;
+                font-size: 14px;
+                top: 15px;
+                left: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="flower.html" class="back-btn">
+        <svg viewBox="0 0 24 24">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+        </svg>
+        กลับหน้าหลัก
+    </a>
+
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="container">
+        <div class="title">Memory Love</div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="bar"></div>
+        </div>
+
+        <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="popup">
+            <div class="big-heart">💖</div>
+            <h2>แฟนเก่งที่สุดเลย!</h2>
+            <p>คนเก่งของเค้า รางวัลคือจุ๊บ 1 ที 😘</p>
+            <button class="btn-close" onclick="closeModal()">เล่นใหม่</button>
+        </div>
+    </div>
+
+    <script>
+        // --- ส่วนของการ์ดและเกม ---
+        const images = [
+            "image/Memory/game.jpg",
+            "image/Memory/IMG_0912.JPG",
+            "image/Memory/IMG_6239.JPG",
+            "image/Memory/IMG_7522.JPG",
+            "image/Memory/received_381619118230281.jpeg"
+        ];
+
+        // สร้างการ์ดคู่และสลับตำแหน่ง
+        let cardsData = [...images, ...images].sort(() => Math.random() - 0.5);
+
+        const grid = document.getElementById("grid");
+        const bar = document.getElementById("bar");
+        const modal = document.getElementById("modal");
+
+        let firstCard = null;
+        let secondCard = null;
+        let lockBoard = false; // ล็อกไม่ให้กดรัว
+        let matchCount = 0;
+        const totalPairs = images.length;
+
+        // สร้าง HTML การ์ด
+        cardsData.forEach(imgSrc => {
+            const card = document.createElement("div");
+            card.classList.add("card");
+
+            card.innerHTML = `
+                <div class="face front">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="#ff4d6d">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+                <div class="face back">
+                    <img src="${imgSrc}" alt="memory">
+                </div>
+            `;
+
+            card.addEventListener("click", () => flipCard(card));
+            grid.appendChild(card);
+        });
+
+        function flipCard(card) {
+            // เงื่อนไขห้ามกด: กระดานล็อกอยู่, กดใบเดิม, หรือใบนั้นเปิดอยู่แล้ว
+            if (lockBoard || card === firstCard || card.classList.contains("open")) return;
+
+            card.classList.add("open");
+
+            if (!firstCard) {
+                firstCard = card;
+                return;
+            }
+
+            secondCard = card;
+            checkForMatch();
+        }
+
+        function checkForMatch() {
+            let isMatch = firstCard.querySelector("img").src === secondCard.querySelector("img").src;
+
+            isMatch ? disableCards() : unflipCards();
+        }
+
+        function disableCards() {
+            firstCard.classList.add("matched");
+            secondCard.classList.add("matched");
+
+            matchCount++;
+            updateProgress();
+
+            resetBoard();
+
+            if (matchCount === totalPairs) {
+                setTimeout(() => {
+                    modal.style.display = "flex";
+                }, 600);
+            }
+        }
+
+        function unflipCards() {
+            lockBoard = true; // ล็อกกระดานรอปิดการ์ด
+            setTimeout(() => {
+                firstCard.classList.remove("open");
+                secondCard.classList.remove("open");
+                resetBoard();
+            }, 1000);
+        }
+
+        function resetBoard() {
+            [firstCard, secondCard, lockBoard] = [null, null, false];
+        }
+
+        function updateProgress() {
+            const percentage = (matchCount / totalPairs) * 100;
+            bar.style.width = percentage + "%";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+            location.reload(); // เริ่มเกมใหม่
+        }
+
+        // --- ส่วนสร้าง Background Hearts ---
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartCount = 15; // จำนวนหัวใจ ไม่เยอะมากตามที่ขอ
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerHTML = '❤';
+
+                // สุ่มตำแหน่งและขนาด
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 30) + 'px'; // ขนาดใหญ่หน่อย 30-50px
+                heart.style.animationDuration = (Math.random() * 5 + 10) + 's'; // ลอยช้าๆ 10-15วิ
+                heart.style.animationDelay = (Math.random() * 10) + 's'; // ดีเลย์ไม่ให้ขึ้นพร้อมกัน
+
+                container.appendChild(heart);
+            }
+        }
+
+        createFloatingHearts();
+
+    </script>
+</body>
+
+</html>

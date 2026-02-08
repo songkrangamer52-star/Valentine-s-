@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Journey 💖</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Sarabun:wght@300;400&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff8fab;
+            --bg-gradient: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffecd2, #fcb69f, #ff758f);
+            --card-bg: rgba(255, 255, 255, 0.6);
+            --shadow: 0 8px 32px 0 rgba(255, 77, 109, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Mali', cursive;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            /* ห้ามเลื่อนหน้าจอหลัก */
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* --- ปุ่มกลับหน้าหลัก --- */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 50;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            padding: 8px 20px;
+            color: var(--primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            background: white;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.4);
+        }
+
+        /* --- Floating Hearts Background --- */
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart-bg {
+            position: absolute;
+            bottom: -100px;
+            color: rgba(255, 255, 255, 0.4);
+            animation: floatUp linear infinite;
+            filter: blur(2px);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.6;
+            }
+
+            80% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* --- Main Card --- */
+        .card {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px 20px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(15px);
+            box-shadow: var(--shadow);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            text-align: center;
+            animation: popIn 0.8s ease-out;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-shadow: 2px 2px 0px white;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: white;
+            font-size: 16px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+        }
+
+        /* --- Avatar --- */
+        .avatar-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 30px;
+            cursor: pointer;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s;
+            /* ใส่รูปตรงนี้ หรือแก้ใน JS */
+            background-image: url('https://picsum.photos/300/300');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .avatar-container::after {
+            content: '📸 ดูรูปของเรา';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            opacity: 0;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .avatar-container:hover .avatar {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        .avatar-container:hover::after {
+            opacity: 1;
+            bottom: -25px;
+        }
+
+        /* --- Timer Grid --- */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px 5px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: 0.3s;
+        }
+
+        .time-box:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.2);
+        }
+
+        .number {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+        }
+
+        .label {
+            font-size: 12px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        /* --- Divider หัวใจ --- */
+        .love-icon {
+            margin: 20px 0;
+            color: white;
+            font-size: 24px;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* --- Modal Gallery --- */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.4s;
+        }
+
+        .modal.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            border-radius: 20px;
+            padding: 20px;
+            position: relative;
+            transform: translateY(50px);
+            transition: 0.4s;
+            overflow-y: auto;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: #333;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 400px) {
+            .timer-grid {
+                gap: 10px;
+            }
+
+            .number {
+                font-size: 24px;
+            }
+
+            .title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="flower.html" class="back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+        </svg>
+        กลับ
+    </a>
+
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="card">
+        <div class="title">Our Love Journey</div>
+        <div class="subtitle">เรารักกันมานานแค่ไหนแล้วนะ? 👩‍❤️‍👨</div>
+
+        <div class="avatar-container" id="openGallery">
+            <div class="avatar" id="mainAvatar"></div>
+        </div>
+
+        <div class="love-icon">❤️</div>
+
+        <div class="timer-grid">
+            <div class="time-box">
+                <span class="number" id="year">0</span>
+                <div class="label">Years</div>
+            </div>
+            <div class="time-box">
+                <span class="number" id="month">0</span>
+                <div class="label">Months</div>
+            </div>
+            <div class="time-box">
+                <span class="number" id="day">0</span>
+                <div class="label">Days</div>
+            </div>
+            <div class="time-box">
+                <span class="number" id="hour">0</span>
+                <div class="label">Hours</div>
+            </div>
+            <div class="time-box">
+                <span class="number" id="minute">0</span>
+                <div class="label">Mins</div>
+            </div>
+            <div class="time-box">
+                <span class="number" id="second">0</span>
+                <div class="label">Secs</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="close-modal" id="closeModal">✕</div>
+            <h3 style="text-align: center; color: var(--primary);">ความทรงจำของเราช่วงแรกตั้งแต่คบกันมา 📸</h3>
+
+            <div class="gallery-grid">
+                <img src="image/received_381619118230281 (1).jpeg" alt="love1">
+                <img src="image/image1.jpeg" alt="love1">
+                <img src="image/image2.jpg" alt="love2">
+                <img src="image/image3.jpeg" alt="love3">
+                <img src="image/image4.jpg" alt="love4">
+                <img src="image/image5.jpg" alt="love5">
+                <img src="image/image6.jpeg" alt="love6">
+                <img src="image/IMG_6239.JPG" alt="love6">
+                <img src="image/Screenshot_2024-05-30-18-40-35-64_99c04817c0de5652397fc8b56c3b3817 (1).jpg" alt="love6">
+                <img src="image/IMG_7571.JPG" alt="love6">
+                <img src="image/_DSC0049.JPG" alt="love6">
+                <img src="image/Messenger_creation_56075c5a-971a-4609-97c4-c4b7d45680cb.jpeg" alt="love6">
+                <img src="image/IMG_7522.JPG" alt="love6">
+                <img src="image/IMG_0912.JPG" alt="love6">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ----------------------------------------------------
+        // ⚙️ ตั้งค่าวันที่เริ่มคบกันตรงนี้ (ปี, เดือน-1, วัน)
+        // หมายเหตุ: เดือนเริ่มนับที่ 0 (มกราคม=0, ... พฤษภาคม=4)
+        // ตัวอย่าง: 10 พฤษภาคม 2024 -> (2024, 4, 10)
+        // ----------------------------------------------------
+        const startDate = new Date(2024, 4, 10);
+
+        // ตั้งรูปโปรไฟล์หลัก (ถ้ามีไฟล์รูป ให้เปลี่ยน url ตรงนี้)
+        document.getElementById('mainAvatar').style.backgroundImage = "url('image/Memory/IMG_0912.JPG')";
+
+
+        // --- Logic นับเวลา (Time Counter) ---
+        function updateTimer() {
+            const now = new Date();
+            let diff = now - startDate;
+
+            // คำนวณปี เดือน วัน แบบคร่าวๆ (เพื่อความง่ายในการแสดงผล)
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+
+            // ปรับค่าติดลบ
+            if (days < 0) {
+                months--;
+                // หาจำนวนวันของเดือนก่อนหน้า
+                let prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+            }
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            // คำนวณ ชม. นาที วินาที จากเศษเวลาที่เหลือ
+            const hours = now.getHours() - startDate.getHours();
+            const minutes = now.getMinutes() - startDate.getMinutes();
+            const seconds = now.getSeconds() - startDate.getSeconds();
+
+            // ปรับเวลาให้ถูกต้อง (กรณีลบ) - เป็น Logic การแสดงผลแบบ Realtime
+            // เพื่อความสมูท ใช้ Math.floor จาก Timestamp รวมสำหรับการนับถอยหลังวินาที
+            const totalSeconds = Math.floor((now - startDate) / 1000);
+
+            const dHour = Math.floor((totalSeconds / 3600) % 24);
+            const dMin = Math.floor((totalSeconds / 60) % 60);
+            const dSec = Math.floor(totalSeconds % 60);
+
+            // อัปเดต HTML
+            document.getElementById("year").textContent = years;
+            document.getElementById("month").textContent = months;
+            document.getElementById("day").textContent = days;
+            document.getElementById("hour").textContent = dHour < 10 ? '0' + dHour : dHour;
+            document.getElementById("minute").textContent = dMin < 10 ? '0' + dMin : dMin;
+            document.getElementById("second").textContent = dSec < 10 ? '0' + dSec : dSec;
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer(); // เรียกทำงานทันทีไม่ต้องรอ 1 วิ
+
+
+        // --- Logic Modal ---
+        const modal = document.getElementById('modal');
+        const openBtn = document.getElementById('openGallery');
+        const closeBtn = document.getElementById('closeModal');
+
+        openBtn.addEventListener('click', () => {
+            modal.classList.add('show');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('show');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('show');
+            }
+        });
+
+
+        // --- Logic สร้างหัวใจลอย (เหมือนหน้าก่อนหน้า) ---
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartCount = 15;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerHTML = '❤';
+
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                heart.style.animationDelay = (Math.random() * 5) + 's';
+
+                container.appendChild(heart);
+            }
+        }
+        createFloatingHearts();
+
+    </script>
+
+</body>
+
+</html>

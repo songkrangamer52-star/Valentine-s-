@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Hidden Letter</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&family=Sarabun:wght@300;400&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+        :root {
+            --env-bg: #ff758f;
+            /* สีหลังซอง */
+            --env-flap: #ff4d6d;
+            /* สีฝาซอง */
+            --env-front: #ff8fab;
+            /* สีหน้าซอง (กระเป๋า) */
+            --paper-color: #fffdf0;
+            /* สีจดหมาย */
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Mali", cursive;
+            overflow: hidden;
+
+            /* --- พื้นหลังใหม่ ไล่สีชมพู-แดง เคลื่อนไหวได้ --- */
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffecd2, #fcb69f, #ff758f);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* --- เอฟเฟกต์หัวใจลอย --- */
+        .floating-heart {
+            position: absolute;
+            bottom: -100px;
+            font-size: 2rem;
+            /* ขนาดเริ่มต้น */
+            animation: floatUp linear forwards;
+            pointer-events: none;
+            /* กดทะลุได้ ไม่บังซองจดหมาย */
+            z-index: 0;
+            /* อยู่หลังซองจดหมาย */
+            opacity: 0.8;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                /* ลอยทะลุจอไปเลย */
+                opacity: 0;
+            }
+        }
+
+        /* --- กล่องรวมซองจดหมาย (ปรับ Z-index ให้ลอยเหนือหัวใจ) --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            cursor: pointer;
+            z-index: 10;
+            /* สำคัญ! ต้องอยู่เหนือหัวใจ */
+        }
+
+        /* 1. ส่วนหลังของซอง */
+        .envelope-back {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--env-bg);
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        /* 2. กระดาษ */
+        .paper-preview {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 150px;
+            background: #ffffff;
+            border-radius: 5px 5px 0 0;
+            z-index: 2;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transition-delay: 0.2s;
+
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 20px;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+            font-size: 14px;
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        /* 3. ส่วนหน้าของซอง */
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+            background: var(--env-front);
+            border-radius: 0 0 15px 15px;
+            z-index: 3;
+        }
+
+        /* 4. ฝาปิด */
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--env-flap);
+            clip-path: polygon(0 0, 100% 0, 50% 55%);
+            border-radius: 5px 5px 0 0;
+            transform-origin: top;
+            transition: transform 0.6s ease, z-index 0.6s;
+            z-index: 4;
+        }
+
+        .envelope-wrapper.is-open .flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.is-open .paper-preview {
+            transform: translateX(-50%) translateY(-60px);
+            cursor: pointer;
+        }
+
+        .envelope-wrapper.is-open .paper-preview:hover {
+            transform: translateX(-50%) translateY(-75px);
+        }
+
+        /* --- Modal: จดหมายจริง --- */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .real-letter {
+            width: 90%;
+            max-width: 400px;
+            min-height: 500px;
+            background: var(--paper-color);
+            padding: 40px;
+            box-sizing: border-box;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            transform: scale(0.8);
+            opacity: 0;
+            animation: openLetter 0.5s forwards;
+            background-image: repeating-linear-gradient(var(--paper-color) 0px, var(--paper-color) 24px, #a8d8ea 25px);
+            line-height: 25px;
+        }
+
+        .real-letter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05);
+            pointer-events: none;
+        }
+
+        @keyframes openLetter {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .letter-content h2 {
+            margin-top: 0;
+            color: #ff4d6d;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .letter-content p {
+            color: #555;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .close-btn {
+            display: block;
+            margin: 30px auto 0;
+            padding: 10px 25px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Mali', cursive;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+        }
+
+        .close-btn:hover {
+            background: #e03e5d;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 50;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            padding: 8px 20px;
+            color: var(--primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="flower.html" class="back-btn"><i class="fa-solid fa-chevron-left"></i> กลับ</a>
+
+
+    <div id="heartsContainer"></div>
+
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope-back"></div>
+        <div class="paper-preview" id="paperPreview">
+            <div>คลิกเพื่ออ่าน 💌</div>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="flap"></div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="real-letter">
+            <div class="letter-content">
+                <h2>ถึง แฟนสุดน่าร้ากกก 💖</h2>
+                <p>มีความสุขที่ได้อยู่กับแฟนครบรอบ 1y 9m</p>
+                <p>เค้าร้ากแฟนมั๊กร้ากทุกวันเหมือนเดิม</p>
+                <p>แฟนเป็นทุกอย่างของเค้าอยู่ด้วยแล้วสบายใจซัพอร์ตเค้าดีด้วย</p>
+                <p>ร้ากแฟนมั๊กกๆร้ากที่สุ๊ดในโลกกกกก</p>
+                <p style="text-align: right; margin-top: 30px;">Love Pin</p>
+            </div>
+            <button class="close-btn" onclick="closeLetter()">เก็บใส่ซอง</button>
+        </div>
+    </div>
+
+    <script>
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const paperPreview = document.getElementById('paperPreview');
+        const modal = document.getElementById('modal');
+        const heartsContainer = document.getElementById('heartsContainer');
+
+        // --- Logic การสร้างหัวใจ ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+
+            // สุ่มไอคอนหัวใจ
+            const hearts = ['❤️', '💖', '💕', '💗', '💓', '🥰', '🌹'];
+            heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+
+            // สุ่มตำแหน่งซ้าย-ขวา
+            heart.style.left = Math.random() * 100 + 'vw';
+
+            // สุ่มขนาด (ใหญ่หน่อย ตามขอ)
+            const size = Math.random() * 2 + 1.5; // 1.5rem ถึง 3.5rem
+            heart.style.fontSize = size + 'rem';
+
+            // สุ่มความเร็วในการลอย
+            const duration = Math.random() * 3 + 5; // 5 ถึง 8 วินาที
+            heart.style.animationDuration = duration + 's';
+
+            heartsContainer.appendChild(heart);
+
+            // ลบ element เมื่ออนิเมชั่นจบเพื่อไม่ให้เครื่องหน่วง
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // สร้างหัวใจใหม่ทุกๆ 400 มิลลิวินาที
+        setInterval(createHeart, 400);
+
+
+        // --- Logic ซองจดหมายเดิม ---
+        envelopeWrapper.addEventListener('click', () => {
+            envelopeWrapper.classList.toggle('is-open');
+        });
+
+        paperPreview.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (envelopeWrapper.classList.contains('is-open')) {
+                modal.style.display = 'flex';
+            }
+        });
+
+        function closeLetter() {
+            modal.style.display = 'none';
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeLetter();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

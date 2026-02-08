@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story 💖</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff8fab;
+            --bg-gradient: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffecd2, #fcb69f, #ff758f);
+            --shadow: 0 8px 32px 0 rgba(255, 77, 109, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Mali', cursive;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ปุ่มกลับ */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 50;
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50px;
+            padding: 8px 20px;
+            color: var(--primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            background: white;
+        }
+
+        /* Hearts Background */
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart-bg {
+            position: absolute;
+            bottom: -100px;
+            color: rgba(255, 255, 255, 0.4);
+            animation: floatUp linear infinite;
+            filter: blur(2px);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Story Container */
+        .story-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            height: 85vh;
+            max-height: 800px;
+            background: #000;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .story-header {
+            position: absolute;
+            top: 25px;
+            left: 0;
+            width: 100%;
+            padding: 0 15px;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .username {
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .timestamp {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 11px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Progress Bars */
+        .progress-container {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 100%;
+            padding: 0 5px;
+            z-index: 20;
+            display: flex;
+            gap: 4px;
+        }
+
+        .progress-bar-bg {
+            flex: 1;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: white;
+            border-radius: 2px;
+            transition: width 0.1s linear;
+        }
+
+        /* Media */
+        .story-content {
+            width: 100%;
+            height: 100%;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .story-media {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .story-media.active {
+            opacity: 1;
+        }
+
+        /* Navigation Click Zones */
+        .nav-zone {
+            position: absolute;
+            top: 0;
+            height: 80%;
+            z-index: 15;
+        }
+
+        .nav-left {
+            left: 0;
+            width: 30%;
+        }
+
+        .nav-right {
+            right: 0;
+            width: 70%;
+        }
+
+        /* Footer */
+        .story-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .caption {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Love Button */
+        .love-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .love-btn.active {
+            background: white;
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .love-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* Loader */
+        .loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            z-index: 5;
+            display: none;
+            /* ซ่อนโดย default */
+        }
+
+        .loader.show {
+            display: block;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="flower.html" class="back-btn"><i class="fa-solid fa-chevron-left"></i> กลับ</a>
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div class="story-container" id="storyContainer">
+        <div class="loader" id="loader"></div>
+
+        <div class="progress-container" id="progressContainer"></div>
+
+        <div class="story-header">
+            <img src="https://picsum.photos/100/100?avatar" class="profile-img">
+            <div class="profile-info">
+                <span class="username">Memory_Love</span>
+                <span class="timestamp" id="storyTime">now</span>
+            </div>
+        </div>
+
+        <div class="story-content" id="mediaContainer"></div>
+
+        <div class="nav-zone nav-left" id="prevBtn"></div>
+        <div class="nav-zone nav-right" id="nextBtn"></div>
+
+        <div class="story-footer">
+            <div class="caption" id="storyCaption">...</div>
+            <button class="love-btn" id="loveBtn"><i class="fa-solid fa-heart"></i></button>
+        </div>
+    </div>
+
+    <script>
+        // --- ข้อมูล Stories ---
+        const stories = [
+            {
+                type: 'image',
+                src: 'image/IMG20250310185531.jpg',
+                duration: 5000, // 5 วินาที
+                time: 'สิ่งที่ชอบมั๊กกกก',
+                caption: 'ของขวัญที่ชอบที่สุดเสื้อรอยจุ๊บ'
+            },
+            {
+                type: 'video',
+                src: 'image/video.mp4', // ลิงก์วิดีโอตัวอย่าง
+                duration: null, // วิดีโอจะนับเวลาตามความยาวจริง
+                time: 'สิ่งที่ชอบมั๊กกกก',
+                caption: 'คอนเทนต์น่าร้ากก'
+            }
+        ];
+
+        let currentIndex = 0;
+        let storyInterval = null; // ตัวนับเวลาสำหรับรูปภาพ
+        let isPaused = false;
+
+        // Element Refs
+        const mediaContainer = document.getElementById('mediaContainer');
+        const progressContainer = document.getElementById('progressContainer');
+        const captionEl = document.getElementById('storyCaption');
+        const timeEl = document.getElementById('storyTime');
+        const loader = document.getElementById('loader');
+        const loveBtn = document.getElementById('loveBtn');
+
+        // --- เริ่มต้น ---
+        function initStory() {
+            createProgressBars();
+            loadStory(currentIndex);
+            createFloatingHearts();
+        }
+
+        // --- สร้างแถบ Progress ---
+        function createProgressBars() {
+            progressContainer.innerHTML = '';
+            stories.forEach((_, index) => {
+                const bg = document.createElement('div');
+                bg.classList.add('progress-bar-bg');
+                const fill = document.createElement('div');
+                fill.classList.add('progress-bar-fill');
+                fill.id = `bar-${index}`;
+                bg.appendChild(fill);
+                progressContainer.appendChild(bg);
+            });
+        }
+
+        // --- โหลด Story ---
+        function loadStory(index) {
+            // เคลียร์ค่าเก่า
+            clearInterval(storyInterval);
+            mediaContainer.innerHTML = '';
+            loader.classList.add('show'); // โชว์หมุนๆ
+
+            // อัปเดตแถบสี (แถบก่อนหน้าต้องเต็ม, แถบปัจจุบันเริ่ม 0, แถบถัดไปว่าง)
+            stories.forEach((_, i) => {
+                const bar = document.getElementById(`bar-${i}`);
+                if (i < index) bar.style.width = '100%';
+                else bar.style.width = '0%';
+            });
+
+            const story = stories[index];
+            captionEl.innerText = story.caption;
+            timeEl.innerText = story.time;
+            updateHeartBtn(index);
+
+            // สร้าง Media Element
+            let mediaEl;
+
+            if (story.type === 'video') {
+                mediaEl = document.createElement('video');
+                mediaEl.src = story.src;
+                mediaEl.classList.add('story-media');
+                mediaEl.autoplay = true;
+                mediaEl.muted = false; // เปิดเสียง
+                mediaEl.playsInline = true;
+
+                // เมื่อวิดีโอพร้อมเล่น
+                mediaEl.oncanplay = () => {
+                    loader.classList.remove('show'); // ซ่อนหมุนๆ
+                    mediaEl.classList.add('active');
+                    mediaEl.play();
+                };
+
+                // อัปเดตเวลาตามวิดีโอ
+                mediaEl.ontimeupdate = () => {
+                    if (!isPaused) {
+                        const percent = (mediaEl.currentTime / mediaEl.duration) * 100;
+                        document.getElementById(`bar-${index}`).style.width = `${percent}%`;
+                    }
+                };
+
+                // วิดีโอจบ -> ไปหน้าถัดไป
+                mediaEl.onended = () => {
+                    nextStory();
+                };
+
+            } else {
+                // กรณีเป็นรูปภาพ
+                mediaEl = document.createElement('img');
+                mediaEl.src = story.src;
+                mediaEl.classList.add('story-media');
+
+                // เมื่อรูปโหลดเสร็จ
+                mediaEl.onload = () => {
+                    loader.classList.remove('show'); // ซ่อนหมุนๆ
+                    mediaEl.classList.add('active');
+                    startImageTimer(story.duration, index);
+                };
+            }
+
+            mediaContainer.appendChild(mediaEl);
+        }
+
+        // --- ตัวนับเวลาสำหรับรูปภาพ ---
+        function startImageTimer(duration, index) {
+            let passedTime = 0;
+            const intervalTime = 10; // อัปเดตทุก 10ms
+
+            storyInterval = setInterval(() => {
+                if (!isPaused) {
+                    passedTime += intervalTime;
+                    const percent = (passedTime / duration) * 100;
+
+                    document.getElementById(`bar-${index}`).style.width = `${percent}%`;
+
+                    if (passedTime >= duration) {
+                        clearInterval(storyInterval);
+                        nextStory();
+                    }
+                }
+            }, intervalTime);
+        }
+
+        // --- Navigation ---
+        function nextStory() {
+            if (currentIndex < stories.length - 1) {
+                currentIndex++;
+                loadStory(currentIndex);
+            } else {
+                // จบ story สุดท้าย (วนกลับมาเริ่มใหม่ หรือ หยุด)
+                currentIndex = 0;
+                loadStory(currentIndex);
+            }
+        }
+
+        function prevStory() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                loadStory(currentIndex);
+            } else {
+                loadStory(0); // รีโหลดหน้าแรก
+            }
+        }
+
+        // --- Events & Controls ---
+        document.getElementById('nextBtn').addEventListener('click', nextStory);
+        document.getElementById('prevBtn').addEventListener('click', prevStory);
+
+        // Pause / Resume Logic
+        const container = document.getElementById('storyContainer');
+
+        const pauseAction = () => {
+            isPaused = true;
+            const video = document.querySelector('video');
+            if (video) video.pause();
+        };
+
+        const resumeAction = () => {
+            isPaused = false;
+            const video = document.querySelector('video');
+            if (video) video.play();
+        };
+
+        container.addEventListener('mousedown', pauseAction);
+        container.addEventListener('mouseup', resumeAction);
+        container.addEventListener('touchstart', pauseAction);
+        container.addEventListener('touchend', resumeAction);
+
+        // --- Heart Logic ---
+        function updateHeartBtn(index) {
+            const liked = localStorage.getItem(`loved_${index}`);
+            if (liked) loveBtn.classList.add('active');
+            else loveBtn.classList.remove('active');
+        }
+
+        loveBtn.addEventListener('click', () => {
+            loveBtn.classList.toggle('active');
+            if (loveBtn.classList.contains('active')) {
+                localStorage.setItem(`loved_${currentIndex}`, '1');
+            } else {
+                localStorage.removeItem(`loved_${currentIndex}`);
+            }
+        });
+
+        // --- Floating Hearts Background ---
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                heart.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Run
+        initStory();
+
+    </script>
+</body>
+
+</html>
